@@ -1,0 +1,76 @@
+[
+  {
+    "filename": "Plant_1_Generation_Data.csv",
+    "role": "plant_generation",
+    "columns": [
+      "DATE_TIME",
+      "PLANT_ID",
+      "SOURCE_KEY",
+      "DC_POWER",
+      "AC_POWER",
+      "DAILY_YIELD",
+      "TOTAL_YIELD"
+    ],
+    "plant_ids": [
+      "4135001"
+    ],
+    "plant_label": "Plant 1",
+    "row_count": 320,
+    "path": "/app/applet/data/raw/upload_20261206_114547/Plant_1_Generation_Data.csv"
+  },
+  {
+    "filename": "Plant_1_Weather_Sensor_Data.csv",
+    "role": "plant_weather",
+    "columns": [
+      "DATE_TIME",
+      "PLANT_ID",
+      "SOURCE_KEY",
+      "AMBIENT_TEMPERATURE",
+      "MODULE_TEMPERATURE",
+      "IRRADIATION"
+    ],
+    "plant_ids": [
+      "4135001"
+    ],
+    "plant_label": "Plant 1",
+    "row_count": 161,
+    "path": "/app/applet/data/raw/upload_20261206_114547/Plant_1_Weather_Sensor_Data.csv"
+  },
+  {
+    "filename": "Plant_2_Generation_Data.csv",
+    "role": "plant_generation",
+    "columns": [
+      "DATE_TIME",
+      "PLANT_ID",
+      "SOURCE_KEY",
+      "DC_POWER",
+      "AC_POWER",
+      "DAILY_YIELD",
+      "TOTAL_YIELD"
+    ],
+    "plant_ids": [
+      "4136001"
+    ],
+    "plant_label": "Plant 2",
+    "row_count": 320,
+    "path": "/app/applet/data/raw/upload_20261206_114547/Plant_2_Generation_Data.csv"
+  },
+  {
+    "filename": "Plant_2_Weather_Sensor_Data.csv",
+    "role": "plant_weather",
+    "columns": [
+      "DATE_TIME",
+      "PLANT_ID",
+      "SOURCE_KEY",
+      "AMBIENT_TEMPERATURE",
+      "MODULE_TEMPERATURE",
+      "IRRADIATION"
+    ],
+    "plant_ids": [
+      "4136001"
+    ],
+    "plant_label": "Plant 2",
+    "row_count": 160,
+    "path": "/app/applet/data/raw/upload_20261206_114547/Plant_2_Weather_Sensor_Data.csv"
+  }
+]

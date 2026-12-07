@@ -1,0 +1,1355 @@
+# MASTER PROMPT: BUILD SOLARSENSE AI
+
+## ROLE AND RESPONSIBILITY
+
+Act as a senior full-stack developer, AI/ML engineer, deep-learning researcher, data scientist, software architect and professional UI/UX designer.
+
+Your task is to DESIGN, DEVELOP AND IMPLEMENT a complete, fully functional final-year engineering capstone project.
+
+Do not just provide explanations, code snippets, architecture diagrams or a static user interface.
+
+Actually build the application with a working frontend, Python backend, database, dataset-processing pipeline, TensorFlow deep-learning models, seven-day forecasting system, energy-management calculations and interactive visualizations.
+
+The application must be professional, technically correct, research-oriented and suitable for a final-year engineering project demonstration.
+
+# PROJECT TITLE
+
+**SolarSense AI – Solar Power Generation Forecasting Using Hybrid ANN-GRU Model**
+
+Expanded description:
+
+An Intelligent Seven-Day Solar Power Generation Forecasting and Energy Management System Using a Hybrid Artificial Neural Network and Gated Recurrent Unit Deep Learning Architecture.
+
+# 1. PROJECT IDEA AND OBJECTIVE
+
+Develop an intelligent solar power forecasting system that predicts solar power generation for the next seven days using historical solar generation and weather data.
+
+The main research objective is to develop a Hybrid ANN-GRU model and compare its forecasting performance against standalone ANN and GRU models.
+
+The application must:
+
+1. Collect historical solar power generation datasets.
+2. Integrate relevant weather information.
+3. Validate, clean and preprocess datasets.
+4. Extract meaningful time-series and weather features.
+5. Develop ANN, GRU and Hybrid ANN-GRU models.
+6. Train and evaluate all three models.
+7. Compare their forecasting performance.
+8. Predict the next seven days of solar power generation.
+9. Generate 168 hourly forecast observations.
+10. Visualize historical and predicted solar generation.
+11. Analyse weather-related generation patterns.
+12. Calculate estimated energy surplus and deficit.
+13. Provide intelligent battery and energy-use recommendations.
+14. Generate downloadable research and forecasting reports.
+
+The Hybrid ANN-GRU must be the main proposed model.
+
+The system must use real datasets and genuine machine-learning predictions.
+
+Never present hardcoded values, mock predictions, fabricated accuracy or simulated training as actual research results.
+
+# 2. STRICT THREE-MODULE ARCHITECTURE
+
+IMPORTANT: The application must contain EXACTLY THREE MAIN MODULES.
+
+Do not create additional main modules.
+
+All functionality must be organized within these three modules.
+
+MODULE 1:
+SOLAR DATA COLLECTION, INTEGRATION AND PREPROCESSING
+
+MODULE 2:
+ANN, GRU AND HYBRID ANN-GRU MODEL DEVELOPMENT
+
+MODULE 3:
+SEVEN-DAY SOLAR FORECASTING DASHBOARD AND INTELLIGENT ENERGY MANAGEMENT
+
+A project overview screen may be used as the application's landing page, but it must not become a fourth module.
+
+Use tabs, cards and sub-sections inside the three modules.
+
+# 3. PROJECT CONFIGURATION
+
+Use the following default configuration:
+
+Project name: SolarSense AI
+
+Location: Chennai, Tamil Nadu, India
+
+Latitude: 13.0827
+
+Longitude: 80.2707
+
+Reference plant capacity: 1 MW
+
+Capacity in kW: 1000
+
+Forecast duration: 7 days
+
+Forecast resolution: Hourly
+
+Forecast output: 168 hourly predictions
+
+Target variable: Solar_Power_kW
+
+Historical dataset duration: Preferably at least one year.
+
+Allow users to configure plant capacity, location, dataset and forecasting model.
+
+Important:
+
+The selected dataset's actual plant capacity and location must be stored separately from the reference 1 MW project configuration.
+
+Do not assume a dataset from a small solar installation represents an actual 1 MW plant.
+
+Do not automatically scale measured generation to 1 MW and describe it as measured output.
+
+# 4. TECHNOLOGY STACK
+
+Frontend:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
+- Recharts
+- React Router
+- Axios
+
+Backend:
+
+- Python
+- FastAPI
+- Uvicorn
+
+Machine learning:
+
+- TensorFlow
+- Keras
+- Pandas
+- NumPy
+- Scikit-learn
+
+Database:
+
+- SQLite
+- SQLAlchemy
+
+Data visualization:
+
+- Recharts
+- Matplotlib
+- Plotly where useful
+
+Model persistence:
+
+- Keras .keras format
+- Joblib for preprocessing objects and scalers
+
+Reports:
+
+- PDF
+- CSV
+- Excel
+
+The frontend must communicate with the Python backend through REST APIs.
+
+All actual model training, preprocessing and forecasting must happen in Python.
+
+Do not implement ANN, GRU or Hybrid ANN-GRU using fake JavaScript calculations.
+
+# 5. DATASET SELECTION – VERY IMPORTANT
+
+The quality of the dataset is essential to the success of this project.
+
+Select and integrate appropriate historical solar photovoltaic generation data.
+
+PRIMARY DATASET SOURCE:
+
+NREL PVDAQ:
+
+https://data.openei.org/submissions/4568
+
+Use PVDAQ as the preferred source for measured solar photovoltaic generation.
+
+It provides data from different photovoltaic installations.
+
+Before choosing a particular PVDAQ dataset, inspect its metadata and determine:
+
+- Geographic location.
+- Installed system capacity.
+- Historical coverage.
+- Number of observations.
+- Sampling interval.
+- Solar power or energy measurement columns.
+- Irradiance availability.
+- Temperature availability.
+- Wind speed availability.
+- Missing-value percentage.
+- Sensor measurement units.
+
+Choose a suitable dataset with the longest useful continuous historical coverage and adequate generation measurements.
+
+Prefer at least one complete year of observations.
+
+Do not assume all PVDAQ installations have identical columns or weather sensors.
+
+SECONDARY DATA SOURCE:
+
+PVGIS:
+
+https://re.jrc.ec.europa.eu/api/v5_3/seriescalc
+
+https://re.jrc.ec.europa.eu/pvg_tools/en/
+
+Use PVGIS to obtain hourly modelled solar generation and related weather/irradiance information for Chennai when a Chennai-specific experiment is required.
+
+Clearly label PVGIS data as MODELLED PV GENERATION.
+
+Never describe PVGIS-generated power as actual measured plant generation.
+
+WEATHER DATA:
+
+Open-Meteo:
+
+https://open-meteo.com/en/docs
+
+NASA POWER:
+
+https://power.larc.nasa.gov/
+
+Use weather variables such as:
+
+- Solar irradiance.
+- Ambient temperature.
+- Wind speed.
+
+Choose the weather source based on location, date coverage, available variables and measurement units.
+
+IMPORTANT DATA INTEGRATION RULES:
+
+1. Match timestamps correctly.
+2. Handle UTC and local time zones explicitly.
+3. Align measurement intervals.
+4. Convert units correctly.
+5. Document weather-source information.
+6. Avoid duplicate weather observations.
+7. Avoid joining incompatible datasets.
+8. Never silently fill missing solar generation with invented values.
+9. Clearly distinguish measured, modelled and forecast observations.
+10. Preserve the original raw dataset.
+
+For future weather features, use a compatible source and matching variable definitions.
+
+For example, do not directly substitute horizontal shortwave radiation for plane-of-array irradiance without an appropriate transformation or model-training strategy.
+
+If internet access or a dataset download is unavailable, provide an upload interface and a documented sample dataset. Do not pretend a download succeeded.
+
+# 6. MODULE 1 – SOLAR DATA COLLECTION, INTEGRATION AND PREPROCESSING
+
+PURPOSE:
+
+Collect, inspect, integrate, validate and preprocess solar generation and weather data for deep-learning model development.
+
+## A. DATASET COLLECTION
+
+Create a dataset acquisition interface.
+
+Features:
+
+- Select dataset source.
+- Display source information.
+- Configure geographic location.
+- Configure plant capacity.
+- Download available historical data where the source supports it.
+- Upload CSV files.
+- Upload Excel files.
+- Preview raw records.
+- Save raw datasets without modifying them.
+
+Support:
+
+- NREL PVDAQ.
+- PVGIS.
+- User-uploaded solar generation datasets.
+- Compatible historical weather datasets.
+
+Do not build non-functional download buttons.
+
+If an API requires credentials or configuration, explain the requirement and allow manual upload.
+
+## B. DATASET METADATA
+
+For every dataset, record:
+
+- Dataset name.
+- Source.
+- Source URL.
+- Measured/modelled classification.
+- Location.
+- Installed capacity.
+- Starting date.
+- Ending date.
+- Number of records.
+- Sampling frequency.
+- Target variable.
+- Weather features.
+- Measurement units.
+- Upload or download date.
+
+Display these details in a professional dataset information panel.
+
+## C. DATA VALIDATION
+
+Implement:
+
+- Timestamp detection.
+- Column mapping.
+- Missing-value detection.
+- Duplicate detection.
+- Invalid-value detection.
+- Negative power detection.
+- Irregular interval detection.
+- Unit validation.
+- Date-range validation.
+- Weather and generation alignment.
+
+Allow manual mapping when the dataset column names differ.
+
+Support common naming variations for power, energy, timestamps, irradiance, temperature and wind speed.
+
+Do not silently assume that power and energy are the same.
+
+For example:
+
+- Power is measured in kW.
+- Energy is measured in kWh.
+
+Convert measurements only when the interval and units are known.
+
+## D. DATA PREPROCESSING
+
+Implement the complete preprocessing pipeline using Pandas and NumPy.
+
+Steps:
+
+1. Load dataset.
+2. Parse timestamps.
+3. Convert timestamps to the selected time zone.
+4. Sort records chronologically.
+5. Remove duplicate timestamps.
+6. Convert numerical columns.
+7. Identify missing values.
+8. Handle short weather-feature gaps.
+9. Handle missing target observations appropriately.
+10. Detect abnormal readings.
+11. Validate negative power values.
+12. Convert power units to kW.
+13. Align solar generation and weather observations.
+14. Resample only when scientifically appropriate.
+15. Generate time-based features.
+16. Normalize input features.
+17. Prepare time-series sequences.
+
+Do not interpolate long gaps in target generation.
+
+Do not invent missing generation observations.
+
+Do not automatically remove all high-generation observations without investigation.
+
+## E. FEATURE ENGINEERING
+
+Create relevant features where the source data supports them:
+
+- Solar_Power_kW
+- Irradiance
+- Temperature
+- Wind_Speed
+- Hour
+- DayOfYear
+- Month
+- DayOfWeek
+- Hour_Sin
+- Hour_Cos
+- Day_Sin
+- Day_Cos
+- Capacity_Factor
+
+Use cyclical encoding for hour and annual day features.
+
+Calculate:
+
+Capacity Factor = Solar Power / Installed Capacity.
+
+Calculate hourly energy as:
+
+Energy_kWh = Average Power_kW × Interval Hours.
+
+Do not assume every record represents one hour unless the sampling interval confirms it.
+
+## F. DATASET ANALYSIS
+
+Display:
+
+- Dataset preview.
+- Total observations.
+- Date range.
+- Sampling interval.
+- Missing values.
+- Duplicate records.
+- Statistical summary.
+- Power distribution.
+- Irradiance distribution.
+- Temperature distribution.
+- Wind speed distribution.
+- Daily solar generation pattern.
+- Monthly solar generation pattern.
+
+Provide before-and-after preprocessing comparisons.
+
+Allow users to download the cleaned dataset.
+
+## G. TRAINING DATA PREPARATION
+
+Split observations chronologically:
+
+- 70% training.
+- 15% validation.
+- 15% testing.
+
+Fit normalization scalers only on the training data.
+
+Never fit a scaler on the complete dataset before splitting.
+
+Never randomly shuffle time-series observations.
+
+Use a configurable historical lookback, defaulting to 168 hours when hourly observations are available.
+
+Prepare correctly aligned input and target sequences.
+
+Store preprocessing configuration for reuse during forecasting.
+
+# 7. MODULE 2 – ANN, GRU AND HYBRID ANN-GRU MODEL DEVELOPMENT
+
+PURPOSE:
+
+Develop, train, evaluate and compare three deep-learning architectures for solar generation forecasting.
+
+The main research contribution is the Hybrid ANN-GRU model.
+
+## A. ANN MODEL
+
+Implement an actual Artificial Neural Network using TensorFlow/Keras.
+
+Suggested architecture:
+
+Input Layer
+
+Dense(128, activation='relu')
+
+Dropout(0.2)
+
+Dense(64, activation='relu')
+
+Dense(32, activation='relu')
+
+Output layer.
+
+The ANN must use a valid forecasting input representation and generate the required prediction horizon.
+
+## B. GRU MODEL
+
+Implement an actual Gated Recurrent Unit model.
+
+Suggested architecture:
+
+Input Layer
+
+GRU(64, return_sequences=True)
+
+Dropout(0.2)
+
+GRU(32)
+
+Dense(64, activation='relu')
+
+Output layer.
+
+Use historical solar generation and weather sequences to learn temporal relationships.
+
+## C. HYBRID ANN-GRU MODEL
+
+This is the proposed primary model.
+
+Implement a genuine hybrid deep-learning architecture.
+
+Use two parallel branches.
+
+BRANCH 1 – ANN:
+
+Process known future input features, such as:
+
+- Future calendar features.
+- Future weather forecasts when available.
+- Other valid known future variables.
+
+Suggested layers:
+
+Dense(128, activation='relu')
+
+Dense(64, activation='relu')
+
+BRANCH 2 – GRU:
+
+Process historical time-series observations:
+
+- Historical solar power.
+- Historical irradiance.
+- Historical temperature.
+- Historical wind speed.
+
+Suggested layers:
+
+GRU(64, return_sequences=True)
+
+GRU(32)
+
+MODEL FUSION:
+
+Combine ANN and GRU representations using an appropriate fusion layer.
+
+Use a decoder or repeated context representation with TimeDistributed Dense layers to generate a seven-day sequence.
+
+Required output shape:
+
+(batch_size, 168, 1)
+
+The output must contain 168 distinct hourly predictions.
+
+Do not repeat a one-hour prediction to create a 168-hour forecast.
+
+Do not claim to use future weather data unless the data is genuinely supplied to the model.
+
+If future weather forecasts are unavailable, use a clearly documented forecasting strategy based on available features.
+
+## D. TRAINING CONFIGURATION
+
+Initial parameters:
+
+- Optimizer: Adam.
+- Loss: Huber.
+- Batch size: 32.
+- Maximum epochs: 100.
+- Early stopping patience: 10.
+- Dropout: 0.2.
+- Activation: ReLU.
+
+Allow configuration of:
+
+- Number of epochs.
+- Batch size.
+- Learning rate.
+- GRU units.
+- ANN dense units.
+- Dropout.
+- Historical lookback.
+
+Implement:
+
+- EarlyStopping.
+- ModelCheckpoint.
+- Training and validation loss.
+- Training duration.
+- Model saving.
+- Model loading.
+- Training logs.
+
+Show real model-training progress through backend status updates.
+
+Do not simulate progress.
+
+Allow the user to start training each model separately.
+
+## E. MODEL EVALUATION
+
+Calculate genuine metrics on held-out test data:
+
+- MAE.
+- MSE.
+- RMSE.
+- R².
+
+MAPE may be included only with suitable handling of zero and near-zero solar generation.
+
+Also provide:
+
+- Normalized MAE.
+- Error relative to plant capacity.
+- Training time.
+- Forecast horizon error.
+
+Calculate separate forecast errors for:
+
+- Day 1.
+- Day 2.
+- Day 3.
+- Day 4.
+- Day 5.
+- Day 6.
+- Day 7.
+
+## F. WALK-FORWARD EVALUATION
+
+Implement rolling-origin or walk-forward evaluation.
+
+Evaluate the model on multiple chronological forecast origins where sufficient data is available.
+
+Do not train on observations that occur after the forecast origin.
+
+Report performance across different forecast periods.
+
+Keep the final test period separate from model tuning.
+
+## G. MODEL COMPARISON
+
+Compare:
+
+- ANN.
+- GRU.
+- Hybrid ANN-GRU.
+
+Generate:
+
+1. Model performance table.
+2. MAE comparison chart.
+3. MSE comparison chart.
+4. RMSE comparison chart.
+5. R² comparison chart.
+6. Actual versus predicted generation.
+7. Residual analysis.
+8. Prediction error distribution.
+9. Training and validation loss comparison.
+10. Training time comparison.
+11. Seven-day error comparison.
+
+Show the best-performing model based on actual held-out results.
+
+Do not automatically declare Hybrid ANN-GRU the winner.
+
+If ANN or GRU performs better, display that result honestly.
+
+## H. RESEARCH ANALYSIS
+
+Include research insights within this module:
+
+- ANN versus GRU performance.
+- Hybrid ANN-GRU performance.
+- Forecast error growth from Day 1 to Day 7.
+- Seasonal performance.
+- Clear-sky versus cloudy-condition performance where weather data supports it.
+- Impact of weather variables.
+- Model limitations.
+- Generalization performance.
+
+Do not fabricate conclusions.
+
+Generate insights from actual experiment results.
+
+## I. MODEL TRAINING INTERFACE
+
+Create a polished model development page with:
+
+- Dataset selection.
+- Model selection.
+- Architecture summary.
+- Training parameter configuration.
+- Start training.
+- Training progress.
+- Training and validation loss charts.
+- Training status.
+- Saved models.
+- Evaluation metrics.
+- Model comparison.
+
+All controls must work.
+
+# 8. MODULE 3 – SEVEN-DAY SOLAR FORECASTING DASHBOARD AND INTELLIGENT ENERGY MANAGEMENT
+
+PURPOSE:
+
+Use the trained models to generate seven-day solar power forecasts and support energy-management decisions.
+
+## A. MAIN DASHBOARD
+
+Create a professional dashboard displaying:
+
+- Installed capacity.
+- Latest recorded solar generation.
+- Today's generation.
+- Tomorrow's predicted generation.
+- Seven-day predicted energy.
+- Selected forecasting model.
+- Dataset source classification.
+- Latest model evaluation metrics.
+- Current forecast status.
+
+Show real backend data.
+
+If the dataset or model is missing, display a clear message explaining what the user must do.
+
+Never show fabricated KPIs.
+
+## B. SEVEN-DAY FORECASTING
+
+Generate exactly 168 hourly solar power predictions.
+
+Input:
+
+- Latest historical solar generation sequence.
+- Historical weather observations.
+- Available future weather observations.
+- Future time-based features.
+- Selected trained model.
+
+Forecast output:
+
+- Timestamp.
+- Predicted solar power (kW).
+- Predicted energy (kWh).
+- Capacity factor.
+- Forecast day.
+
+Ensure that each output timestamp is chronological and separated by the correct hourly interval.
+
+Generate:
+
+1. Seven-day hourly generation chart.
+2. Daily energy summary.
+3. Daily peak generation.
+4. Hourly generation profile.
+5. Actual versus predicted chart.
+6. Forecast table.
+7. Forecast-day filters.
+
+Filters:
+
+- Day 1.
+- Day 2.
+- Day 3.
+- Day 4.
+- Day 5.
+- Day 6.
+- Day 7.
+- All seven days.
+
+Provide downloadable forecast CSV and Excel files.
+
+Show the selected model and the dataset used to generate each forecast.
+
+Show uncertainty intervals only if a genuine uncertainty estimation technique has been implemented and calibrated.
+
+Do not describe forecasts as guaranteed generation.
+
+## C. WEATHER ANALYSIS
+
+Integrate weather analytics within this module.
+
+Display:
+
+- Historical irradiance.
+- Historical temperature.
+- Historical wind speed.
+- Available future weather forecasts.
+- Solar generation versus irradiance.
+- Solar generation versus temperature.
+- Weather-related generation patterns.
+
+Clearly distinguish:
+
+- Historical measured weather.
+- Historical modelled weather.
+- Future weather forecasts.
+
+Show the source of weather information.
+
+Do not invent missing weather data.
+
+## D. INTELLIGENT ENERGY MANAGEMENT
+
+Create an interactive energy-management section.
+
+Allow users to enter:
+
+- Daily energy consumption (kWh).
+- Hourly consumption profile where available.
+- Battery capacity (kWh).
+- Battery state of charge.
+- Charging efficiency.
+- Discharging efficiency.
+- Minimum battery reserve.
+- Maximum charging power.
+- Maximum discharging power.
+
+Calculate:
+
+- Predicted solar generation.
+- Expected energy consumption.
+- Energy surplus.
+- Energy deficit.
+- Available battery storage.
+- Estimated battery charging.
+- Estimated battery discharge.
+- Potential grid support requirement.
+- Potential energy available for export.
+
+Respect physical battery constraints.
+
+Calculate using appropriate energy-balance equations.
+
+Do not charge the battery beyond its available capacity.
+
+Do not discharge below the configured reserve.
+
+Do not recommend charging beyond the maximum power.
+
+Provide understandable recommendations:
+
+- Store available surplus solar energy.
+- Schedule flexible loads during expected peak solar hours.
+- Use battery energy during expected shortages.
+- Consider grid support when solar and stored energy are insufficient.
+- Maintain the configured battery reserve.
+
+Display the calculations behind every recommendation.
+
+This is a decision-support system, not an automatic battery controller.
+
+Do not claim real-world financial savings or actual battery dispatch without measured operating data.
+
+## E. REPORT GENERATION
+
+Provide reports within Module 3.
+
+Generate:
+
+- Seven-day solar forecast PDF.
+- Forecast CSV.
+- Forecast Excel.
+- Model comparison PDF.
+- Energy-management report.
+- Forecast summary.
+
+Reports must include:
+
+- Project title.
+- Dataset source.
+- Measured/modelled classification.
+- Plant capacity.
+- Forecast dates.
+- Selected model.
+- Forecast values.
+- Evaluation metrics.
+- Energy-management calculations.
+- Charts.
+- Generation timestamp.
+
+Use real stored results.
+
+# 9. PROFESSIONAL USER INTERFACE
+
+Create a premium, professional renewable-energy analytics platform.
+
+Design direction:
+
+- Dark navy sidebar.
+- White and light-blue content area.
+- Solar-yellow highlights.
+- Blue and teal chart colors.
+- Clean typography.
+- Consistent spacing.
+- Modern cards.
+- Rounded corners.
+- Professional data tables.
+- Subtle shadows.
+- Responsive desktop and tablet layouts.
+
+Do not overcrowd the dashboard.
+
+Avoid excessive gradients, excessive animation and unnecessary decorative elements.
+
+MAIN SIDEBAR – EXACTLY THREE ITEMS:
+
+1. Module 1 – Data Collection and Preprocessing.
+2. Module 2 – Model Development.
+3. Module 3 – Forecasting and Energy Management.
+
+A project overview screen may be the default page.
+
+Do not add separate main navigation items for:
+
+- Dataset management.
+- Weather analytics.
+- Model comparison.
+- Reports.
+- Settings.
+
+Place all these features inside the three main modules.
+
+Every visible button must have a real action.
+
+Every form must validate input.
+
+Every chart must be connected to actual data.
+
+# 10. BACKEND ARCHITECTURE
+
+Use Python FastAPI.
+
+Organize the backend into:
+
+- API routes.
+- Database.
+- Schemas.
+- Dataset services.
+- Preprocessing services.
+- Machine-learning services.
+- Forecasting services.
+- Energy-management services.
+- Reporting services.
+
+Create the following API endpoints.
+
+DATASET:
+
+POST /api/datasets/upload
+
+GET /api/datasets
+
+GET /api/datasets/{dataset_id}
+
+GET /api/datasets/{dataset_id}/preview
+
+POST /api/datasets/{dataset_id}/validate
+
+POST /api/datasets/{dataset_id}/preprocess
+
+MODEL:
+
+POST /api/models/train/ann
+
+POST /api/models/train/gru
+
+POST /api/models/train/hybrid
+
+GET /api/models
+
+GET /api/models/training-status/{training_id}
+
+GET /api/models/{model_id}/metrics
+
+FORECAST:
+
+POST /api/forecast/generate
+
+GET /api/forecast
+
+GET /api/forecast/{forecast_id}
+
+GET /api/forecast/{forecast_id}/download
+
+WEATHER:
+
+GET /api/weather/historical
+
+GET /api/weather/forecast
+
+ENERGY:
+
+POST /api/energy/analyze
+
+GET /api/energy/recommendations
+
+REPORTS:
+
+POST /api/reports/generate
+
+GET /api/reports
+
+GET /api/reports/{report_id}/download
+
+Implement:
+
+- Input validation.
+- Proper error handling.
+- HTTP status codes.
+- CORS.
+- Logging.
+- Safe file upload.
+- API documentation.
+- Background execution for long-running model training.
+
+Use actual backend status updates for model training.
+
+# 11. DATABASE
+
+Use SQLite and SQLAlchemy.
+
+Create tables:
+
+1. datasets.
+2. dataset_metadata.
+3. preprocessing_runs.
+4. model_training_runs.
+5. model_metrics.
+6. forecasts.
+7. energy_settings.
+8. energy_recommendations.
+9. generated_reports.
+
+Persist:
+
+- Dataset metadata.
+- Processing configuration.
+- Model information.
+- Training history.
+- Evaluation metrics.
+- Forecast results.
+- Energy-management settings.
+- Generated report references.
+
+Save large datasets and trained models as files, not database blobs.
+
+# 12. COMPLETE PROJECT FOLDER STRUCTURE
+
+Generate the following project:
+
+SolarSense-AI/
+
+frontend/
+
+  src/
+
+    components/
+
+    layouts/
+
+    pages/
+
+      Module1DataPreprocessing.tsx
+
+      Module2ModelDevelopment.tsx
+
+      Module3ForecastingEnergy.tsx
+
+    charts/
+
+    services/
+
+    hooks/
+
+    types/
+
+    utils/
+
+    App.tsx
+
+    main.tsx
+
+  public/
+
+  package.json
+
+  vite.config.ts
+
+  tsconfig.json
+
+backend/
+
+  app/
+
+    main.py
+
+    api/
+
+    core/
+
+    database/
+
+    schemas/
+
+    services/
+
+    ml/
+
+      data_loader.py
+
+      dataset_validator.py
+
+      preprocessing.py
+
+      feature_engineering.py
+
+      sequence_builder.py
+
+      ann_model.py
+
+      gru_model.py
+
+      hybrid_model.py
+
+      training.py
+
+      evaluation.py
+
+      walk_forward.py
+
+      forecasting.py
+
+      energy_management.py
+
+    reports/
+
+  requirements.txt
+
+data/
+
+  raw/
+
+  processed/
+
+  sample/
+
+saved_models/
+
+reports/
+
+tests/
+
+README.md
+
+.env.example
+
+.gitignore
+
+# 13. TESTING AND QUALITY VALIDATION
+
+Write tests for:
+
+- Dataset upload.
+- Dataset metadata.
+- Column mapping.
+- Timestamp conversion.
+- Unit conversion.
+- Missing-value handling.
+- Feature engineering.
+- Chronological splitting.
+- Training-only scaling.
+- Sequence generation.
+- ANN model output.
+- GRU model output.
+- Hybrid model output.
+- Model evaluation.
+- Walk-forward evaluation.
+- Seven-day forecast.
+- Energy balance.
+- Battery limits.
+- Report generation.
+
+The Hybrid ANN-GRU model must be tested for an output shape of:
+
+(1, 168, 1)
+
+For a seven-day forecast, verify:
+
+- Exactly 168 observations.
+- Correct hourly timestamp spacing.
+- Chronological order.
+- Valid numerical output.
+- No unexplained negative predictions.
+- Appropriate plant-capacity checks.
+- Consistent units.
+
+Do not silently clip abnormal predictions.
+
+If any physical constraint is applied, record the correction and show it in the forecast metadata.
+
+# 14. DATA SCIENCE AND RESEARCH CORRECTNESS
+
+Follow these rules throughout the implementation:
+
+1. Use real data.
+2. Keep raw data unchanged.
+3. Keep measured and modelled datasets separate.
+4. Do not mix incompatible plant measurements.
+5. Do not leak future observations into training.
+6. Fit scalers on training data only.
+7. Use chronological testing.
+8. Use walk-forward evaluation where possible.
+9. Use the same test periods for fair model comparison.
+10. Evaluate all models on identical target observations.
+11. Report all metrics honestly.
+12. Document data limitations.
+13. Do not fabricate results.
+14. Clearly identify modelled and forecast weather variables.
+15. Never claim guaranteed forecasting accuracy.
+
+# 15. README AND DOCUMENTATION
+
+Generate a comprehensive README.md containing:
+
+- Project introduction.
+- Abstract.
+- Problem statement.
+- Project objectives.
+- Existing system.
+- Proposed system.
+- Three-module architecture.
+- Dataset selection.
+- Dataset sources.
+- Dataset limitations.
+- Data preprocessing methodology.
+- ANN architecture.
+- GRU architecture.
+- Hybrid ANN-GRU architecture.
+- Training methodology.
+- Evaluation metrics.
+- Walk-forward validation.
+- Seven-day forecasting.
+- Energy-management methodology.
+- Technology stack.
+- Installation instructions.
+- Windows setup.
+- VS Code instructions.
+- Frontend startup.
+- Backend startup.
+- Dataset upload instructions.
+- Model training instructions.
+- Forecast generation instructions.
+- Testing instructions.
+
+# 16. INSTALLATION AND EXECUTION
+
+Generate all required configuration files.
+
+Provide Windows-compatible instructions.
+
+Backend setup should support:
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+uvicorn app.main:app --reload --port 8000
+
+Frontend setup should support:
+
+npm install
+
+npm run dev
+
+Provide the correct commands and working directory for each command.
+
+Make sure API base URLs are configured correctly.
+
+Do not assume that frontend and backend run in the same process.
+
+# 17. IMPLEMENTATION ORDER
+
+Build the application in the following order:
+
+PHASE 1:
+
+Generate the project structure, React interface, navigation and three-module page layouts.
+
+PHASE 2:
+
+Implement FastAPI, SQLite and backend integration.
+
+PHASE 3:
+
+Implement real dataset collection, upload, validation and preprocessing.
+
+PHASE 4:
+
+Implement the ANN model and test training.
+
+PHASE 5:
+
+Implement the GRU model and test training.
+
+PHASE 6:
+
+Implement the Hybrid ANN-GRU model and test its output shape.
+
+PHASE 7:
+
+Implement model evaluation, comparison and walk-forward testing.
+
+PHASE 8:
+
+Implement 168-hour forecasting.
+
+PHASE 9:
+
+Implement weather analysis and energy management.
+
+PHASE 10:
+
+Implement reports, automated tests and final UI improvements.
+
+Maintain the same project architecture across all phases.
+
+Do not overwrite existing working files unnecessarily.
+
+Do not remove features while adding new ones.
+
+# 18. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- It contains exactly three main modules.
+- The frontend runs successfully.
+- The Python backend runs successfully.
+- The SQLite database works.
+- A real solar dataset can be uploaded.
+- The dataset is validated and preprocessed.
+- ANN can train successfully.
+- GRU can train successfully.
+- Hybrid ANN-GRU can train successfully.
+- All three models can be evaluated and compared.
+- The application can generate 168 hourly predictions.
+- Forecast visualizations display actual backend results.
+- Weather information is correctly identified.
+- Energy surplus and deficit are calculated correctly.
+- Battery constraints are respected.
+- Reports can be downloaded.
+- All important buttons and forms work.
+- No fabricated model results are displayed.
+- Documentation and installation instructions are complete.
+
+# FINAL INSTRUCTION
+
+Do not just create a beautiful dashboard.
+
+Build a complete working AI-based solar power forecasting research application.
+
+The central research contribution is the development and evaluation of the Hybrid ANN-GRU model against standalone ANN and GRU models.
+
+The entire project must be organized into exactly THREE MAIN MODULES.
+
+Prioritize:
+
+1. Dataset correctness.
+2. Data preprocessing accuracy.
+3. Genuine ANN, GRU and Hybrid ANN-GRU implementation.
+4. Scientifically valid model evaluation.
+5. Correct 168-hour forecasting.
+6. Meaningful energy-management calculations.
+7. Professional UI/UX.
+
+Generate the actual source code, connect the frontend and backend, test the functionality and provide complete instructions to run the application locally in VS Code.

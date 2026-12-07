@@ -1,0 +1,11 @@
+node_modules
+dist
+backend/venv
+backend/data
+backend/saved_models
+backend/reports
+*.db
+.env
+__pycache__
+*.pyc
+.pytest_cache

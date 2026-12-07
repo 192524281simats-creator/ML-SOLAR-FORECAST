@@ -1,0 +1,6 @@
+{
+  "name": "SOLAR FORECAST AI",
+  "description": "Real-Time Solar Power Generation Forecasting Using Hybrid ANN-GRU & Multi-Algorithm Benchmarking",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
